@@ -24,12 +24,16 @@ class Content(BaseModel):
     rating: RatingOption
 
 class ContentCreate(Content):
-    user_id: int
     pass
 
 class ContentResponse(Content):
     model_config = ConfigDict(from_attributes=True)
     id: int
     user_id: int
+    image_path: str
     time: datetime
 
+class ContentUpdate(BaseModel):
+    title: str | None = Field(default=None)
+    description: str | None = Field(default=None)
+    rating: RatingOption | None = Field(default=None)
