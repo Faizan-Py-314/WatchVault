@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from database import get_db
 import models
-from models import RatingOption
+from models import RatingOption, contentCategories
 from image_utils import process_profile_image, delete_profile_image
 from auth import CurrentUser
 from config import settings
@@ -19,11 +19,13 @@ router = APIRouter()
 def content_create_form(
     title: Annotated[str, Form()],
     description: Annotated[str, Form()],
+    categories: Annotated[contentCategories, Form()],
     rating: Annotated[RatingOption, Form()],
 ) -> ContentCreate:
     return ContentCreate(
         title=title,
         description=description,
+        categories=categories,
         rating=rating,
     )
 
@@ -48,7 +50,7 @@ async def create_content(
             )
 
         try:
-            filename = await run_in_threadpool(process_profile_image, file_content)
+            filename = await run_in_threadpool(process_profile_image, file_content, 'media/posters')
         except UnidentifiedImageError as err:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
@@ -59,6 +61,7 @@ async def create_content(
         title=content.title,
         description=content.description,
         image_file=filename,
+        categories=content.categories,
         rating=content.rating,
         user_id=current_user.id,
     )
@@ -122,7 +125,7 @@ async def update_poster(content_id: int, file: UploadFile, current_user: Current
         )
 
     try:
-        new_filename = await run_in_threadpool(process_profile_image, file_content)
+        new_filename = await run_in_threadpool(process_profile_image, file_content, 'media/posters')
     except UnidentifiedImageError as err:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

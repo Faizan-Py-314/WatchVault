@@ -7,7 +7,7 @@ from PIL import Image, ImageOps
 PROFILE_PICS_DIR = Path("media/posters")
 
 
-def process_profile_image(content: bytes):
+def process_profile_image(content: bytes, path: str):
     with Image.open(BytesIO(content)) as original:
         img = ImageOps.exif_transpose(original)
 
@@ -17,7 +17,7 @@ def process_profile_image(content: bytes):
             img = img.convert("RGB")
 
         filename = f"{uuid.uuid4().hex}.jpg"
-        filepath = PROFILE_PICS_DIR / filename
+        filepath = path / filename
 
         PROFILE_PICS_DIR.mkdir(parents=True, exist_ok=True)
 
