@@ -11,9 +11,9 @@ import jwt
 import models
 from config import settings
 
-oauth2_sheme = OAuth2PasswordBearer('api/users/token')
+oauth2_sheme = OAuth2PasswordBearer('/api/users/token')
 
-password_hash = PasswordHash().recommended()
+password_hash = PasswordHash.recommended()
 
 def hash_password(password: str) -> str:
     return password_hash.hash(password)
@@ -21,7 +21,7 @@ def hash_password(password: str) -> str:
 def verify_password(password: str, hashed_password: str) -> bool:
     return password_hash.verify(password, hashed_password)
 
-def create_access_token(data: dict, expire_delta: timedelta) -> str:
+def create_access_token(data: dict, expire_delta: timedelta | None = None) -> str:
     encode_to = data.copy()
 
     if not expire_delta:
@@ -31,7 +31,7 @@ def create_access_token(data: dict, expire_delta: timedelta) -> str:
 
     encode_to.update({'exp':expire})
     encode_jwt = jwt.encode(
-        data,
+        encode_to,
         settings.secret_key.get_secret_value(),
         settings.algorithm,
     )

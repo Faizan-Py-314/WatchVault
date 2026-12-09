@@ -15,7 +15,7 @@ class UserResponse(User):
     id: int
 
 class Token(BaseModel):
-    token: str
+    access_token: str
     token_type: str
 
 class Content(BaseModel):
