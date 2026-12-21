@@ -52,7 +52,7 @@ class Characters(Base):
     image_file: Mapped[str | None] = mapped_column(String, nullable=True, default=None)
     protagonist: Mapped[protagonistRoles] = mapped_column(String(20), nullable=False)
 
-    content_id = Mapped[int] = mapped_column(ForeignKey('content.id', ondelete='CASCADE'),nullable=False, index=True)
+    content_id: Mapped[int] = mapped_column(ForeignKey('content.id', ondelete='CASCADE'),nullable=False, index=True)
 
     content: Mapped[Content] = relationship(back_populates='characters')
 

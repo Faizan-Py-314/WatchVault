@@ -1,0 +1,74 @@
+Screen {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+#banner {
+    height: auto;
+    padding: 0 2;
+    color: #e2e8f0;
+    background: #0f172a;
+}
+
+#nav-tabs {
+    height: 1;
+    padding: 0 2;
+    background: #162032;
+    color: #94a3b8;
+}
+
+#status-bar {
+    height: 1;
+    padding: 0 2;
+    background: #0f172a;
+    color: #cbd5e1;
+    border-bottom: solid #1e293b;
+}
+
+#body {
+    height: 1fr;
+    padding: 0 1;
+}
+
+Sidebar {
+    width: 30;
+    height: 1fr;
+    padding-right: 1;
+}
+
+.side-card {
+    border: round #38bdf8;
+    padding: 0 1;
+    margin: 0;
+    height: auto;
+}
+
+OptionList {
+    border: none;
+    background: transparent;
+    height: auto;
+    max-height: 8;
+    padding: 0;
+}
+
+#main-pane {
+    width: 1fr;
+    height: 1fr;
+    border: round #38bdf8;
+    padding: 0;
+}
+
+#content-list {
+    height: 1fr;
+    background: transparent;
+    border: none;
+}
+
+#keybind-bar {
+    dock: bottom;
+    height: 1;
+    padding: 0 2;
+    background: #162032;
+    color: #f8fafc;
+    border-top: solid #334155;
+}

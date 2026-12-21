@@ -4,3 +4,6 @@ pwdlib[argon2]
 pydantic-settings
 pyjwt
 Pillow
+textual
+rich-pixels
+textual-image[textual]
